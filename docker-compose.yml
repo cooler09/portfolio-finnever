@@ -1,0 +1,74 @@
+# Finnever local infrastructure.
+#
+#   pnpm db:up      # postgres + clickhouse (the two you need day-to-day)
+#   pnpm db:reset   # wipe volumes and re-init from infra/*/*.sql
+#   docker compose --profile events up -d   # add Redpanda (Kafka API) for Feature 07
+#
+# Postgres and ClickHouse auto-run the SQL in infra/*/ on first boot (fresh volume).
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: finnever-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-finnever}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-finnever}
+      POSTGRES_DB: ${POSTGRES_DB:-finnever}
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-finnever} -d ${POSTGRES_DB:-finnever}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8-alpine
+    container_name: finnever-clickhouse
+    environment:
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-finnever_analytics}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-finnever}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-finnever}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    ports:
+      - '8123:8123' # HTTP interface (used by @clickhouse/client)
+      - '9000:9000' # native protocol
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    volumes:
+      - chdata:/var/lib/clickhouse
+      - ./infra/clickhouse:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - clickhouse-client --user "$$CLICKHOUSE_USER" --password "$$CLICKHOUSE_PASSWORD" --query "SELECT 1" || exit 1
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+
+  # --- Optional: Kafka-compatible event bus for Feature 07 -----------------
+  # Mirrors Azure Event Hubs (Kafka surface). Off by default — the API uses an
+  # in-process bus until you flip EVENT_BUS_DRIVER=kafka.
+  redpanda:
+    image: redpandadata/redpanda:v24.2.7
+    container_name: finnever-redpanda
+    profiles: ['events']
+    command:
+      - redpanda
+      - start
+      - --smp=1
+      - --overprovisioned
+      - --node-id=0
+      - --kafka-addr=PLAINTEXT://0.0.0.0:9092,OUTSIDE://0.0.0.0:19092
+      - --advertise-kafka-addr=PLAINTEXT://redpanda:9092,OUTSIDE://localhost:19092
+    ports:
+      - '19092:19092'
+
+volumes:
+  pgdata:
+  chdata:

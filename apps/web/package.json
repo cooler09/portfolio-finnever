@@ -1,0 +1,25 @@
+{
+  "name": "@finnever/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Finnever public portal (Next.js) — SEO-critical listing search + detail pages.",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo 'lint via next lint (configure eslint-config-next to enable)' && exit 0"
+  },
+  "dependencies": {
+    "@finnever/types": "workspace:*",
+    "next": "^15.1.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,288 @@
+/* Finnever agent portal — brand palette shared with the public web app,
+   tuned for a dense, perf-sensitive internal dashboard. */
+:root {
+  --ink: #14110f;
+  --paper: #f6f3ee;
+  --card: #ffffff;
+  --muted: #6b625a;
+  --line: #e4ddd2;
+  --accent: #b4553b; /* terracotta */
+  --accent-ink: #8a3f2b;
+  --radius: 14px;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', 'Georgia', serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header — dark ink bar with terracotta accent */
+.site-header {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 3px solid var(--accent);
+}
+.site-header .bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 16px 24px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.brand {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.brand span {
+  color: var(--accent);
+}
+.brand small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  opacity: 0.6;
+  margin-top: 2px;
+}
+.site-header nav {
+  display: flex;
+  gap: 22px;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.site-header nav a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+/* Page heading */
+.page-head {
+  padding: 34px 0 6px;
+}
+.page-head h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 0 0 6px;
+}
+.page-head p {
+  color: var(--muted);
+  margin: 0;
+  max-width: 60ch;
+}
+
+/* Metric cards */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 24px 0 8px;
+}
+.metric {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.metric .label {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.metric .value {
+  font-family: var(--serif);
+  font-size: 2rem;
+  line-height: 1.1;
+  margin: 8px 0 2px;
+}
+.metric.placeholder .value {
+  color: var(--line);
+}
+.metric .todo {
+  font-size: 0.7rem;
+  color: var(--accent-ink);
+  letter-spacing: 0.04em;
+}
+
+/* Callout linking to the feature guide */
+.callout {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: rgba(180, 85, 59, 0.08);
+  border: 1px solid rgba(180, 85, 59, 0.25);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 20px 0;
+  font-size: 0.9rem;
+}
+.callout .dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 6px;
+}
+.callout code {
+  font-size: 0.85em;
+  background: rgba(20, 17, 15, 0.06);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+/* Section header */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 30px 0 12px;
+}
+.section-head h2 {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  margin: 0;
+}
+.section-head .count {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Table */
+.table-wrap {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  margin-bottom: 64px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+thead th {
+  text-align: left;
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+tbody tr:last-child td {
+  border-bottom: none;
+}
+tbody tr:hover {
+  background: rgba(180, 85, 59, 0.04);
+}
+td .name {
+  font-weight: 600;
+}
+td .sub {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.mono {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Pills */
+.pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(20, 17, 15, 0.06);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.pill.intent-offer {
+  background: rgba(180, 85, 59, 0.16);
+  color: var(--accent-ink);
+}
+.pill.intent-tour {
+  background: rgba(46, 125, 50, 0.14);
+  color: #2e7d32;
+}
+.pill.status-new {
+  background: rgba(180, 85, 59, 0.16);
+  color: var(--accent-ink);
+}
+.pill.status-lost {
+  background: rgba(20, 17, 15, 0.06);
+  color: var(--muted);
+}
+
+.score {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+.score.dash {
+  color: var(--line);
+}
+
+/* Empty / error states */
+.empty {
+  background: var(--card);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 64px;
+}
+.empty h3 {
+  font-family: var(--serif);
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+.empty code {
+  background: rgba(20, 17, 15, 0.06);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.85em;
+}

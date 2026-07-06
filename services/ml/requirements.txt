@@ -1,0 +1,13 @@
+# Finnever ML service — runtime dependencies (source of truth for installs).
+#
+# Kept intentionally light so `pip install -r requirements.txt` is fast in dev/CI.
+# scikit-learn is deliberately NOT listed: today's scoring/AVM are transparent
+# rules-based heuristics. When Feature 05 graduates lead-scoring to a trained
+# model, add `scikit-learn>=1.5` (plus `pandas`/`numpy`) here.
+
+fastapi>=0.115
+uvicorn[standard]>=0.32
+pydantic>=2.9
+psycopg[binary]>=3.2   # Postgres access for future ETL / feature reads
+anthropic>=0.68        # Claude Haiku classification path (Feature 05 TODO)
+python-dotenv>=1.0     # load the monorepo root .env

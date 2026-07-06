@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Finnever",
+    "slug": "finnever-mobile",
+    "scheme": "finnever",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": ["expo-router"],
+    "ios": {
+      "supportsTablet": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    }
+  }
+}

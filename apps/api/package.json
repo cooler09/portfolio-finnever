@@ -1,0 +1,32 @@
+{
+  "name": "@finnever/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Finnever API — a Hono service on Web Standard APIs. Listings/leads vertical slice + stubs for the 10 TODO features.",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "migrate": "tsx src/migrate.ts",
+    "seed": "tsx src/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo 'no lint configured' && exit 0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.68.0",
+    "@clickhouse/client": "^1.9.0",
+    "@finnever/types": "workspace:*",
+    "@hono/node-server": "^1.14.0",
+    "dotenv": "^16.4.7",
+    "hono": "^4.6.15",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.13.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

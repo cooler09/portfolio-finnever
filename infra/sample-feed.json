@@ -1,0 +1,72 @@
+{
+  "_comment": "Mock RESO Web API 'Property' resource feed for Feature 10 (MLS ingestion + dedup). Field names loosely follow the RESO Data Dictionary. Record 3 is a near-duplicate of an existing seed listing (412 Broome 5A) arriving from a syndicator with a slightly different address format + a lower price — your dedup/entity-resolution should recognize it as the same property and reconcile, not create a second listing.",
+  "value": [
+    {
+      "ListingKey": "RLS-99001",
+      "ModificationTimestamp": "2026-07-01T14:03:00Z",
+      "StandardStatus": "Active",
+      "PropertyType": "Residential",
+      "PropertySubType": "Condominium",
+      "ListPrice": 1725000,
+      "UnparsedAddress": "77 Charlton St Apt 9C, New York, NY 10014",
+      "City": "New York",
+      "StateOrProvince": "NY",
+      "PostalCode": "10014",
+      "Latitude": 40.7268,
+      "Longitude": -74.0053,
+      "BedroomsTotal": 2,
+      "BathroomsTotalDecimal": 2,
+      "LivingArea": 1180,
+      "YearBuilt": 2015,
+      "PublicRemarks": "Corner two-bedroom with open city views and a home office nook.",
+      "ListAgentFullName": "Nadia Okafor",
+      "Media": [
+        { "MediaKey": "m1", "MediaURL": "https://picsum.photos/seed/charlton-0/1024/768", "Order": 0 }
+      ]
+    },
+    {
+      "ListingKey": "RLS-99002",
+      "ModificationTimestamp": "2026-07-02T09:30:00Z",
+      "StandardStatus": "ComingSoon",
+      "PropertyType": "Residential",
+      "PropertySubType": "Cooperative",
+      "ListPrice": 3100000,
+      "UnparsedAddress": "1 Gramercy Park W Apt 6, New York, NY 10003",
+      "City": "New York",
+      "StateOrProvince": "NY",
+      "PostalCode": "10003",
+      "Latitude": 40.7371,
+      "Longitude": -73.9857,
+      "BedroomsTotal": 3,
+      "BathroomsTotalDecimal": 2.5,
+      "LivingArea": 2100,
+      "YearBuilt": 1910,
+      "PublicRemarks": "Prewar co-op with private Gramercy Park key.",
+      "ListAgentFullName": "Marcus Reyes",
+      "Media": []
+    },
+    {
+      "ListingKey": "SYND-42217",
+      "ModificationTimestamp": "2026-07-03T11:15:00Z",
+      "StandardStatus": "Active",
+      "PropertyType": "Residential",
+      "PropertySubType": "Condominium",
+      "ListPrice": 2650000,
+      "UnparsedAddress": "412 Broome Street, Unit 5A, New York, NY 10013",
+      "City": "New York",
+      "StateOrProvince": "NY",
+      "PostalCode": "10013",
+      "Latitude": 40.7212,
+      "Longitude": -74.0009,
+      "BedroomsTotal": 2,
+      "BathroomsTotalDecimal": 2,
+      "LivingArea": 1450,
+      "YearBuilt": 1912,
+      "PublicRemarks": "Cast-iron SoHo loft — price improved.",
+      "ListAgentFullName": "Ryan Vance",
+      "Media": [
+        { "MediaKey": "m1", "MediaURL": "https://picsum.photos/seed/soho-loft-0/1024/768", "Order": 0 }
+      ]
+    }
+  ]
+}

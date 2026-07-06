@@ -1,0 +1,26 @@
+{
+  "name": "@finnever/dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Finnever agent portal (SvelteKit) — perf-sensitive internal tool: lead inbox + portfolio analytics.",
+  "scripts": {
+    "dev": "vite dev --port 5173",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "lint": "echo 'no lint' && exit 0"
+  },
+  "dependencies": {
+    "@finnever/types": "workspace:*"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-auto": "^3.3.1",
+    "@sveltejs/kit": "^2.8.0",
+    "@sveltejs/vite-plugin-svelte": "^4.0.0",
+    "svelte": "^5.2.0",
+    "svelte-check": "^4.1.0",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  }
+}

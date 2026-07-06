@@ -1,0 +1,29 @@
+{
+  "name": "finnever",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Finnever — an AI-native real-estate marketplace, built to practice the Serhant-style stack (Next.js + SvelteKit + Expo + Hono + Postgres/PostGIS + ClickHouse + Python + event-driven).",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:core": "turbo run dev --filter=@finnever/api --filter=@finnever/web",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "db:up": "docker compose up -d postgres clickhouse",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d postgres clickhouse",
+    "db:logs": "docker compose logs -f postgres clickhouse",
+    "seed": "pnpm --filter @finnever/api seed",
+    "migrate": "pnpm --filter @finnever/api migrate"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2",
+    "prettier": "^3.4.2"
+  }
+}

@@ -1,0 +1,14 @@
+# Minimal project metadata for the Finnever ML service.
+#
+# NOTE: requirements.txt is the source of truth for dependencies. We do not
+# duplicate the dependency list here to avoid drift; this file exists mainly so
+# tools (ruff, editors, `python -m build` later) can discover project settings.
+
+[project]
+name = "finnever-ml"
+version = "0.1.0"
+description = "Finnever ML surface: lead scoring, AVM, and ETL into ClickHouse."
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
