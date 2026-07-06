@@ -1,4 +1,4 @@
-import { PUBLIC_API_URL } from '$env/static/public';
+import { env } from '$env/dynamic/public';
 import type { Lead } from '@finnever/types';
 
 /**
@@ -8,60 +8,22 @@ import type { Lead } from '@finnever/types';
  * requests are traced, deduped, and (during SSR) issued in-process. Never call
  * the global `fetch` here.
  */
-export const API_URL = PUBLIC_API_URL || 'http://localhost:8787';
+export const API_URL = env.PUBLIC_API_URL || 'http://localhost:8787';
 
 /** SvelteKit's load-scoped fetch. */
 type Fetch = typeof globalThis.fetch;
 
 /**
- * Shape the API actually returns for GET /leads: raw Postgres rows (snake_case).
- * We keep this local and map to the canonical camelCase `Lead` so the UI codes
- * against the shared @finnever/types contract, not the wire format.
- */
-interface LeadRow {
-  id: string;
-  listing_id: string;
-  assigned_agent_id: string | null;
-  name: string;
-  email: string;
-  phone: string | null;
-  message: string | null;
-  intent: Lead['intent'];
-  channel: Lead['channel'];
-  status: Lead['status'];
-  score: number | null;
-  score_reason: string | null;
-  created_at: string;
-}
-
-function toLead(r: LeadRow): Lead {
-  return {
-    id: r.id,
-    listingId: r.listing_id,
-    assignedAgentId: r.assigned_agent_id,
-    name: r.name,
-    email: r.email,
-    phone: r.phone,
-    message: r.message,
-    intent: r.intent,
-    channel: r.channel,
-    status: r.status,
-    score: r.score,
-    scoreReason: r.score_reason,
-    createdAt: r.created_at,
-  };
-}
-
-/**
  * GET /leads — the recent-leads inbox (most recent 100, newest first).
- * Optionally scope to one agent via `?agentId=`.
+ * Optionally scope to one agent via `?agentId=`. The API returns objects in the
+ * shared camelCase `Lead` shape (see @finnever/types), so no wire-format mapping.
  */
 export async function fetchRecentLeads(fetchFn: Fetch, agentId?: string): Promise<Lead[]> {
   const qs = agentId ? `?agentId=${encodeURIComponent(agentId)}` : '';
   const res = await fetchFn(`${API_URL}/leads${qs}`);
   if (!res.ok) throw new Error(`GET /leads failed: ${res.status}`);
-  const body = (await res.json()) as { results?: LeadRow[] };
-  return (body.results ?? []).map(toLead);
+  const body = (await res.json()) as { results?: Lead[] };
+  return body.results ?? [];
 }
 
 /** Portfolio summary for an agent (total views, leads, conversion, avg DOM). */
@@ -83,8 +45,10 @@ export async function fetchAgentSummary(
   fetchFn: Fetch,
   agentId: string,
 ): Promise<AgentSummary | null> {
+  if (!agentId) return null; // no current-agent concept yet — show placeholder cards
   const res = await fetchFn(`${API_URL}/analytics/agents/${encodeURIComponent(agentId)}/summary`);
-  if (res.status === 501) return null; // not implemented yet — expected
-  if (!res.ok) throw new Error(`GET /analytics/agents/:id/summary failed: ${res.status}`);
+  // 501 today (Feature 03 not built). Treat any non-OK as "no data yet" so the
+  // dashboard renders placeholder cards instead of failing the whole load.
+  if (!res.ok) return null;
   return (await res.json()) as AgentSummary;
 }

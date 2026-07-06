@@ -12,18 +12,18 @@ import type { PageLoad } from './$types';
  */
 export const load: PageLoad = async ({ fetch }) => {
   let leads: Lead[] = [];
-  let summary: AgentSummary | null = null;
   let apiReachable = true;
 
+  // The leads inbox is the working slice — only its failure means the API is down.
   try {
-    // "" = all agents (no agentId filter); scope later once auth lands.
-    [leads, summary] = await Promise.all([
-      fetchRecentLeads(fetch),
-      fetchAgentSummary(fetch, ''),
-    ]);
+    leads = await fetchRecentLeads(fetch);
   } catch {
     apiReachable = false;
   }
+
+  // Analytics is a Feature 03 TODO; it must never block the inbox, so fetch it
+  // independently and swallow failures ("" = no current agent yet → null).
+  const summary: AgentSummary | null = await fetchAgentSummary(fetch, '').catch(() => null);
 
   return { leads, summary, apiReachable };
 };

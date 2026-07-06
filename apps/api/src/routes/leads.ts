@@ -55,9 +55,17 @@ leads.post('/', async (c) => {
 
 leads.get('/', async (c) => {
   const agentId = c.req.query('agentId');
+  // Alias to camelCase so the response matches the `Lead` shape in @finnever/types
+  // (Date columns serialize to ISO strings via c.json). Keeps every surface on
+  // the shared contract instead of leaking snake_case rows to clients.
   const rows = await query(
-    `SELECT id, listing_id, assigned_agent_id, name, email, phone, message,
-            intent, channel, status, score, score_reason, created_at
+    `SELECT id,
+            listing_id        AS "listingId",
+            assigned_agent_id AS "assignedAgentId",
+            name, email, phone, message, intent, channel, status,
+            score,
+            score_reason      AS "scoreReason",
+            created_at        AS "createdAt"
      FROM leads
      ${agentId ? 'WHERE assigned_agent_id = $1' : ''}
      ORDER BY created_at DESC

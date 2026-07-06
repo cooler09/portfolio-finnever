@@ -25,5 +25,12 @@
     "turbo": "^2.3.3",
     "typescript": "^5.7.2",
     "prettier": "^3.4.2"
+  },
+  "pnpm": {
+    "//": "Web (Next 15) and mobile (RN 0.76) both run React 18 — pin a single React types version so the hoisted tree has no duplicate @types/react (which breaks JSX component types).",
+    "overrides": {
+      "@types/react": "18.3.12",
+      "@types/react-dom": "18.3.1"
+    }
   }
 }

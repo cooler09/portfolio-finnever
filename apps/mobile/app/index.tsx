@@ -36,45 +36,6 @@ const LINE = '#e4ddd2';
 const TERRACOTTA = '#b4553b';
 const MUTED = '#6b625a';
 
-/**
- * GET /leads returns raw Postgres rows (snake_case columns), not the camelCase
- * `Lead` schema. We type the wire shape explicitly and map it to `Lead` so the
- * rest of the UI works against the shared domain type.
- */
-type LeadRow = {
-  id: string;
-  listing_id: string;
-  assigned_agent_id: string | null;
-  name: string;
-  email: string;
-  phone: string | null;
-  message: string | null;
-  intent: Lead['intent'];
-  channel: Lead['channel'];
-  status: Lead['status'];
-  score: number | null;
-  score_reason: string | null;
-  created_at: string;
-};
-
-function toLead(row: LeadRow): Lead {
-  return {
-    id: row.id,
-    listingId: row.listing_id,
-    assignedAgentId: row.assigned_agent_id,
-    name: row.name,
-    email: row.email,
-    phone: row.phone,
-    message: row.message,
-    intent: row.intent,
-    channel: row.channel,
-    status: row.status,
-    score: row.score,
-    scoreReason: row.score_reason,
-    createdAt: row.created_at,
-  };
-}
-
 /** Compact relative time, e.g. "3h", "2d", "just now". */
 function relativeTime(iso: string): string {
   const then = new Date(iso).getTime();
@@ -102,8 +63,9 @@ export default function LeadInbox() {
     try {
       const res = await fetch(`${API_BASE}/leads`);
       if (!res.ok) throw new Error(`Request failed (${res.status})`);
-      const json: { results: LeadRow[] } = await res.json();
-      setLeads(json.results.map(toLead));
+      // API returns the shared camelCase `Lead` shape (see @finnever/types).
+      const json: { results: Lead[] } = await res.json();
+      setLeads(json.results);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
     }
